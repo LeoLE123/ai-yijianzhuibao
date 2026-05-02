@@ -1,0 +1,33 @@
+# AI一键追爆 - 后端依赖（简化版）
+# 最小依赖集合，支持 SQLite 和 Mock 模式
+
+# Web框架
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+
+# 数据库 - 使用 SQLite（无需安装额外驱动）
+sqlalchemy==2.0.23
+
+# 认证
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+
+# 配置管理
+pydantic==2.5.2
+pydantic-settings==2.1.0
+
+# 文件处理
+python-multipart==0.0.6
+aiofiles==23.2.1
+
+# HTTP 客户端（用于外部 API 调用）
+httpx==0.25.2
+
+# AI 服务（可选，不配置也能运行）
+openai==1.3.7
+
+# TTS 服务（可选，不配置也能运行）
+# azure-cognitiveservices-speech==1.32.0
+
+# 环境变量
+python-dotenv==1.0.0

@@ -1,0 +1,248 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 全局样式 */
+:root {
+  --bg-dark: #0F0F1A;
+  --bg-card: #1A1A2E;
+  --primary: #7C5CFC;
+  --accent: #FF6B35;
+  --text-main: #FFFFFF;
+  --text-secondary: #A0A0B2;
+  --border-dark: #2A2A3E;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  min-height: 100vh;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-dark);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* Ant Design 深色主题覆盖 */
+.ant-layout {
+  background: var(--bg-dark) !important;
+}
+
+.ant-menu-dark {
+  background: transparent !important;
+}
+
+.ant-card {
+  background: var(--bg-card) !important;
+  border-color: var(--border-dark) !important;
+}
+
+.ant-input,
+.ant-input-affix-wrapper,
+.ant-select-selector {
+  background: var(--bg-card) !important;
+  border-color: var(--border-dark) !important;
+  color: var(--text-main) !important;
+}
+
+.ant-input::placeholder {
+  color: var(--text-secondary) !important;
+}
+
+/* 渐变边框动画 */
+.gradient-border {
+  position: relative;
+  background: var(--bg-card);
+  border-radius: 12px;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 14px;
+  background: linear-gradient(45deg, var(--primary), var(--accent), var(--primary));
+  background-size: 200% 200%;
+  animation: gradient-border 3s ease infinite;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.gradient-border:hover::before {
+  opacity: 1;
+}
+
+@keyframes gradient-border {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* AI 工作状态动画 */
+.ai-working {
+  position: relative;
+  overflow: hidden;
+}
+
+.ai-working::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(124, 92, 252, 0.2),
+    transparent
+  );
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  100% {
+    left: 100%;
+  }
+}
+
+/* 脚本编辑器样式 */
+.script-editor {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 15px;
+  line-height: 1.8;
+  background: linear-gradient(180deg, #1A1A2E 0%, #151525 100%);
+  border-radius: 12px;
+  padding: 20px;
+  min-height: 400px;
+}
+
+.script-editor:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--primary);
+}
+
+/* 情绪标注高亮 */
+.emotion-highlight {
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.emotion-激昂 {
+  background: rgba(255, 107, 53, 0.2);
+  color: #FF6B35;
+}
+
+.emotion-停顿 {
+  background: rgba(56, 189, 248, 0.2);
+  color: #38BDF8;
+}
+
+.emotion-反问 {
+  background: rgba(74, 222, 128, 0.2);
+  color: #4ADE80;
+}
+
+.emotion-金句 {
+  background: rgba(251, 191, 36, 0.2);
+  color: #FBBF24;
+}
+
+.emotion-故事 {
+  background: rgba(192, 132, 252, 0.2);
+  color: #C084FC;
+}
+
+/* 进度条发光效果 */
+.progress-glow {
+  box-shadow: 0 0 20px rgba(124, 92, 252, 0.5);
+}
+
+/* 卡片悬停效果 */
+.card-hover {
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* 平台标签样式 */
+.platform-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.platform-douyin {
+  background: linear-gradient(135deg, #00f2ea 0%, #ff0050 100%);
+}
+
+.platform-xiaohongshu {
+  background: linear-gradient(135deg, #fe2c55 0%, #25f4ee 100%);
+}
+
+.platform-kuaishou {
+  background: linear-gradient(135deg, #ff4906 0%, #00dbde 100%);
+}
+
+.platform-shipinhao {
+  background: linear-gradient(135deg, #07c160 0%, #64854c 100%);
+}
+
+/* 按钮渐变效果 */
+.btn-gradient {
+  background: linear-gradient(135deg, var(--primary) 0%, #9d7cff 100%);
+  border: none;
+  transition: all 0.3s;
+}
+
+.btn-gradient:hover {
+  background: linear-gradient(135deg, #9d7cff 0%, var(--primary) 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(124, 92, 252, 0.4);
+}
+
+.btn-accent {
+  background: linear-gradient(135deg, var(--accent) 0%, #ff8f5a 100%);
+  border: none;
+  transition: all 0.3s;
+}
+
+.btn-accent:hover {
+  background: linear-gradient(135deg, #ff8f5a 0%, var(--accent) 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
+}
